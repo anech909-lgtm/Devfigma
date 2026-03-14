@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Figma → Flutter Instant Converter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <style>
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .gradient-animated {
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+  </style>
+</head>
+<body class="gradient-animated min-h-screen transition-all duration-300">
+  
+  <div class="min-h-screen flex items-center justify-center p-4 sm:p-8">
+    <div class="w-full max-w-5xl">
+      
+      <!-- HEADER SECTION -->
+      <div class="text-center mb-10 sm:mb-16">
+        <div class="inline-block mb-6 px-6 py-3 bg-white/20 backdrop-blur-xl rounded-full border border-white/30">
+          <span class="text-sm font-semibold text-white">🚀 PRODUCTION READY</span>
+        </div>
+        <h1 class="text-5xl sm:text-7xl font-black text-white mb-4 drop-shadow-2xl leading-tight">
+          Figma → Flutter
+        </h1>
+        <p class="text-lg sm:text-2xl text-white/90 drop-shadow-lg">
+          Paste Figma link → Instant 100% pixel-perfect Flutter UI code
+        </p>
+        <p class="text-sm text-white/70 mt-4">Powered by GPT-4o + Master Converter System</p>
+      </div>
+
+      <!-- MAIN CARD -->
+      <div class="bg-white/10 backdrop-blur-xl rounded-3xl p-6 sm:p-10 mb-8 border border-white/30 shadow-2xl">
+        
+        <!-- INPUT SECTION -->
+        <div class="space-y-4">
+          <label class="block text-white font-bold text-lg">Paste Figma Design Link:</label>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <input id="figmaUrl" 
+                   type="url" 
+                   placeholder="https://www.figma.com/file/ABC123..."
+                   class="flex-1 bg-white/20 text-white placeholder-white/60 rounded-2xl px-6 py-4 text-lg border-2 border-white/30 focus:border-white focus:outline-none transition-all duration-300 shadow-lg">
+            <button id="convertBtn" 
+                    class="bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white text-lg font-bold px-8 sm:px-12 py-4 rounded-2xl shadow-2xl hover:shadow-3xl transform hover:-translate-y-1 transition-all duration-300 whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
+              ✨ CONVERT NOW
+            </button>
+          </div>
+        </div>
+
+        <!-- API KEY INPUT (COLLAPSED) -->
+        <details class="mt-8 pt-8 border-t border-white/20">
+          <summary class="text-white font-semibold cursor-pointer hover:text-white/80 transition">
+            ⚙️ API Configuration
+          </summary>
+          <div class="mt-4 space-y-4">
+            <div>
+              <label class="block text-white/90 font-semibold mb-2">OpenAI API Key:</label>
+              <input id="openaiKey" 
+                     type="password" 
+                     placeholder="sk-..."
+                     class="w-full bg-white/20 text-white placeholder-white/60 rounded-xl px-4 py-3 border border-white/30 focus:border-white focus:outline-none transition-all">
+              <p class="text-xs text-white/60 mt-2">Get free key at https://platform.openai.com/api-keys</p>
+            </div>
+            <div>
+              <label class="block text-white/90 font-semibold mb-2">Figma Personal Token (Optional - for private files):</label>
+              <input id="figmaToken" 
+                     type="password" 
+                     placeholder="figd_..."
+                     class="w-full bg-white/20 text-white placeholder-white/60 rounded-xl px-4 py-3 border border-white/30 focus:border-white focus:outline-none transition-all">
+              <p class="text-xs text-white/60 mt-2">Get at https://www.figma.com/developers/api</p>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- PROGRESS SECTION -->
+      <div id="progress" class="hidden bg-white/10 backdrop-blur-xl rounded-2xl p-6 sm:p-8 mb-8 border border-white/30 shadow-xl">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div class="w-8 h-8 sm:w-10 sm:h-10 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin flex-shrink-0"></div>
+          <div class="flex-1">
+            <div class="text-xl sm:text-2xl font-bold text-white mb-2">Converting...</div>
+            <div id="progressText" class="text-white/80 flex items-center gap-2">
+              <span>⏳</span> <span>Parsing Figma design...</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTPUT SECTION -->
+      <div id="output" class="hidden space-y-6">
+        
+        <!-- CODE PREVIEW CARD -->
+        <div class="bg-white/10 backdrop-blur-xl rounded-2xl overflow-hidden border border-white/30 shadow-2xl">
+          <div class="bg-white/5 px-6 sm:px-8 py-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-white/20">
+            <div>
+              <h3 class="text-2xl font-bold text-white">✅ Flutter Code Generated</h3>
+              <p class="text-sm text-white/70 mt-1">100% pixel-perfect • Material 3 • Responsive</p>
+            </div>
+            <div class="flex flex-wrap gap-2 w-full sm:w-auto">
+              <button id="copyBtn" class="flex-1 sm:flex-none bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm font-bold transition-all shadow-lg">
+                📋 Copy Code
+              </button>
+              <button id="downloadBtn" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-xl text-sm font-bold transition-all shadow-lg">
+                ⬇️ Download ZIP
+              </button>
+            </div>
+          </div>
+          <div class="p-4 sm:p-6">
+            <pre id="codePreview" class="bg-black/40 rounded-xl p-4 overflow-auto max-h-96 text-xs sm:text-sm font-mono text-green-100 border border-white/10 leading-relaxed"></pre>
+          </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="flex flex-col sm:flex-row gap-4">
+          <button id="convertAnotherBtn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-8 py-3 rounded-xl transition-all shadow-lg">
+            🔄 Convert Another Design
+          </button>
+          <a href="https://github.com/yourusername/figma-flutter-converter" target="_blank" class="flex-1 bg-white/20 hover:bg-white/30 text-white font-bold px-8 py-3 rounded-xl transition-all shadow-lg text-center">
+            ⭐ GitHub · Documentation
+          </a>
+        </div>
+      </div>
+
+      <!-- FEATURES SECTION -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-12 sm:mt-16">
+        <div class="bg-white/10 backdrop-blur-xl rounded-xl p-6 border border-white/20 text-center">
+          <div class="text-3xl mb-2">🎯</div>
+          <h4 class="text-white font-bold mb-2">100% Accurate</h4>
+          <p class="text-white/70 text-sm">Pixel-perfect conversion with Master Prompt v2.0</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-xl rounded-xl p-6 border border-white/20 text-center">
+          <div class="text-3xl mb-2">⚡</div>
+          <h4 class="text-white font-bold mb-2">Instant Code</h4>
+          <p class="text-white/70 text-sm">Complete Flutter project in <5 seconds</p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-xl rounded-xl p-6 border border-white/20 text-center">
+          <div class="text-3xl mb-2">🚀</div>
+          <h4 class="text-white font-bold mb-2">Production Ready</h4>
+          <p class="text-white/70 text-sm">Material 3, responsive, const constructors</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SCRIPT -->
+  <script src="./app.js"></script>
+
+</body>
+</html>

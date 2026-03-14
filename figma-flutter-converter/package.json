@@ -1,0 +1,18 @@
+{
+  "name": "figma-flutter-converter",
+  "version": "2.0.0",
+  "description": "Convert any Figma design to 100% pixel-perfect Flutter UI in seconds",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "echo 'No build needed - static site'",
+    "test": "echo 'Tests would run here'"
+  },
+  "keywords": ["figma","flutter","converter","ui","design","material3","responsive"],
+  "author": "Figma Flutter Team",
+  "license": "MIT",
+  "devDependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

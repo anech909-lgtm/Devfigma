@@ -1,0 +1,17 @@
+{
+  "buildCommand": "echo 'Static site - no build needed'",
+  "framework": "static",
+  "public": "public",
+  "env": [
+    {
+      "key": "OPENAI_API_KEY",
+      "description": "Your OpenAI API key for GPT-4o (get at https://platform.openai.com/api-keys)",
+      "value": ""
+    },
+    {
+      "key": "FIGMA_TOKEN",
+      "description": "Your Figma personal token for accessing private files (optional)",
+      "value": ""
+    }
+  ]
+}
